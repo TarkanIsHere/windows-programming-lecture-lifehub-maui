@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LifeHub.Views.MoodJournal.MoodJournalPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:LifeHub.ViewModels.MoodJournal"
+    xmlns:models="clr-namespace:LifeHub.Models"
+    x:Name="RootPage"
+    x:DataType="vm:MoodJournalViewModel"
+    Title="Mood Journal">
+
+    <VerticalStackLayout Padding="24" Spacing="16">
+
+        <!-- Add Mood -->
+        <Button
+            Text="Add Mood"
+            Command="{Binding AddMoodCommand}" />
+
+        <!-- Mood List -->
+        <CollectionView ItemsSource="{Binding Moods}">
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:MoodEntry">
+                    <Border
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="12"
+                        Margin="0,6">
+
+                        <!-- Info | Edit | Delete -->
+                        <Grid ColumnDefinitions="*,Auto,Auto"
+                              ColumnSpacing="12">
+
+                            <!-- Mood Info -->
+                            <VerticalStackLayout>
+                                <Label
+                                    Text="{Binding Mood}"
+                                    FontAttributes="Bold" />
+                                <Label
+                                    Text="{Binding Date, StringFormat='{0:dd MMM yyyy HH:mm}'}"
+                                    FontSize="12"
+                                    TextColor="Gray" />
+                                <Label
+                                    Text="{Binding Note}"
+                                    FontSize="12" />
+                            </VerticalStackLayout>
+
+                            <!-- Edit -->
+                            <Button
+                                Grid.Column="1"
+                                Text="Edit"
+                                Command="{Binding BindingContext.EditMoodCommand,
+                                          Source={x:Reference RootPage}}"
+                                CommandParameter="{Binding .}" />
+
+                            <!-- Delete -->
+                            <Button
+                                Grid.Column="2"
+                                Text="Delete"
+                                Command="{Binding BindingContext.DeleteMoodCommand,
+                                          Source={x:Reference RootPage}}"
+                                CommandParameter="{Binding .}" />
+
+                        </Grid>
+
+                    </Border>
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

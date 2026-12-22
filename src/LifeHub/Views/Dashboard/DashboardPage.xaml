@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LifeHub.Views.Dashboard.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:LifeHub.ViewModels.Dashboard"
+    x:DataType="vm:DashboardViewModel"
+    Title="Dashboard">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <Label Text="LifeHub Dashboard"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <!-- SUMMARY SECTION -->
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  RowSpacing="16"
+                  ColumnSpacing="16">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Habits Today" FontAttributes="Bold" />
+                        <Label Text="{Binding TodayCompletedHabits}"
+                               FontSize="22" />
+                        <Label Text="completed today"
+                               FontSize="12"
+                               TextColor="Gray" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Habits This Week" FontAttributes="Bold" />
+                        <Label Text="{Binding WeeklyCompletedHabits}"
+                               FontSize="22" />
+                        <Label Text="completed this week"
+                               FontSize="12"
+                               TextColor="Gray" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Latest Mood" FontAttributes="Bold" />
+                        <Label Text="{Binding LatestMood}"
+                               FontSize="22" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Next Task" FontAttributes="Bold" />
+                        <Label Text="{Binding NextPlannerItem}"
+                               FontSize="14" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

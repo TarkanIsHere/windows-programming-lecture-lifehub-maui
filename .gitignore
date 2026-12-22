@@ -1,0 +1,52 @@
+# .NET and IDE output
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+TestResults/
+artifacts/
+AppPackages/
+
+# Local settings and signing files
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.keystore
+*.pubxml
+
+# Private material, reports and submission archives
+/local-only/
+.local/
+[Aa][Ii][ _-][Ll][Oo][Gg]*
+*[Rr][Ee][Pp][Oo][Rr][Tt]*/
+*[Rr][Aa][Pp][Oo][Rr]*/
+*[Rr][Ee][Pp][Oo][Rr][Tt]*.[Tt][Xx][Tt]
+*[Rr][Aa][Pp][Oo][Rr]*.[Tt][Xx][Tt]
+*[Rr][Ee][Pp][Oo][Rr][Tt]*.[Mm][Dd]
+*[Rr][Aa][Pp][Oo][Rr]*.[Mm][Dd]
+*[Ss]tudent[ _-][Ii][Dd]*
+*[Ss]tudent[ _-][Nn]o*
+*[Oo]kul[ _-][Nn]o*
+*[Oo]grenci[ _-][Nn]o*
+*[Öö]ğrenci[ _-][Nn]o*
+*[0-9][0-9][0-9][0-9][0-9][0-9][0-9]*
+*.[Pp][Dd][Ff]
+*.[Dd][Oo][Cc]
+*.[Dd][Oo][Cc][Xx]
+*.[Pp][Pp][Tt]
+*.[Pp][Pp][Tt][Xx]
+*.[Xx][Ll][Ss]
+*.[Xx][Ll][Ss][Xx]
+*.odt
+*.[Zz][Ii][Pp]
+*.[Rr][Aa][Rr]
+*.7[Zz]
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LifeHub.Views.HabitTracker.HabitTrackerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:LifeHub.ViewModels.HabitTracker"
+    xmlns:models="clr-namespace:LifeHub.Models"
+    x:Name="RootPage"
+    x:DataType="vm:HabitTrackerViewModel"
+    Title="Habit Tracker">
+
+    <VerticalStackLayout Padding="24" Spacing="16">
+
+        <!-- Add Habit -->
+        <Button
+            Text="Add Habit"
+            Command="{Binding AddHabitCommand}" />
+
+        <CollectionView ItemsSource="{Binding Habits}">
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Habit">
+                    <Border
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 8"
+                Padding="12"
+                Margin="0,6">
+
+                        <!-- 4 kolon: Check | Info | Edit | Delete -->
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                      ColumnSpacing="12"
+                      VerticalOptions="Center">
+
+                            <!-- Completed -->
+                            <CheckBox
+                        Grid.Column="0"
+                        IsChecked="{Binding IsCompleted}"
+                        VerticalOptions="Center" />
+
+                            <!-- Habit info -->
+                            <VerticalStackLayout
+                        Grid.Column="1"
+                        VerticalOptions="Center">
+                                <Label
+                            Text="{Binding Name}"
+                            FontAttributes="Bold" />
+                                <Label
+                            Text="{Binding Frequency}"
+                            FontSize="12"
+                            TextColor="Gray" />
+                            </VerticalStackLayout>
+
+                            <!-- EDIT -->
+                            <Button
+                        Grid.Column="2"
+                        Text="Edit"
+                        Command="{Binding BindingContext.EditHabitCommand,
+                                  Source={x:Reference RootPage}}"
+                        CommandParameter="{Binding .}" />
+
+                            <!-- DELETE -->
+                            <Button
+                        Grid.Column="3"
+                        Text="Delete"
+                        Command="{Binding BindingContext.DeleteHabitCommand,
+                                  Source={x:Reference RootPage}}"
+                        CommandParameter="{Binding .}" />
+
+                        </Grid>
+
+                    </Border>
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,40 @@
+<Shell
+    x:Class="LifeHub.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:dashboard="clr-namespace:LifeHub.Views.Dashboard"
+    xmlns:habit="clr-namespace:LifeHub.Views.HabitTracker"
+    xmlns:mood="clr-namespace:LifeHub.Views.MoodJournal"
+    xmlns:planner="clr-namespace:LifeHub.Views.Planner">
+
+    <!-- DASHBOARD -->
+    <FlyoutItem Title="Dashboard">
+        <ShellContent ContentTemplate="{DataTemplate dashboard:DashboardPage}" />
+    </FlyoutItem>
+
+    <!-- HABITS -->
+    <FlyoutItem Title="Habit Tracker">
+        <ShellContent ContentTemplate="{DataTemplate habit:HabitTrackerPage}" />
+    </FlyoutItem>
+
+    <!-- MOOD -->
+    <FlyoutItem Title="Mood Journal">
+        <ShellContent ContentTemplate="{DataTemplate mood:MoodJournalPage}" />
+    </FlyoutItem>
+
+    <!-- PLANNER -->
+    <FlyoutItem Title="Planner">
+
+        <Tab Title="Upcoming">
+            <ShellContent
+            ContentTemplate="{DataTemplate planner:PlannerUpcomingPage}" />
+        </Tab>
+
+        <Tab Title="Completed">
+            <ShellContent
+            ContentTemplate="{DataTemplate planner:PlannerCompletedPage}" />
+        </Tab>
+
+    </FlyoutItem>
+
+</Shell>

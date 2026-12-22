@@ -1,0 +1,25 @@
+#!/bin/sh
+# Inspect the index, including files added with git add -f.
+set -eu
+export LC_ALL=C
+
+private=$(git ls-files --cached --ignored --exclude-from=.gitignore --exclude='/local-only/')
+if [ -n "$private" ]; then
+    echo 'Commit blocked. Move ignored documents and private files to local-only/ and unstage them.' >&2
+    exit 1
+fi
+
+# Keep the check on staged text. Windows project GUIDs can contain long numeric runs.
+matches=$(git grep --cached -I -H -E '[0-9]{10,}' -- .) || {
+    status=$?
+    [ "$status" -eq 1 ] && exit 0
+    exit "$status"
+}
+files=$(printf '%s\n' "$matches" |
+    sed -E 's/[[:xdigit:]]{8}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{12}/GUID/g' |
+    grep -E '[0-9]{10,}' | cut -d: -f1 | sort -u)
+if [ -n "$files" ]; then
+    echo 'Commit blocked. Check staged text for possible student IDs in these files.' >&2
+    printf '%s\n' "$files" >&2
+    exit 1
+fi
